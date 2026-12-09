@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chair Backrest Form Comparison System | VTU BRMK557</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-meta">
+        <span class="course-badge">VTU BRMK557 • Research Methodology &amp; Intellectual Property Rights</span>
+        <span class="study-tag">Morphological Form Study</span>
+      </div>
+      <h1>Chair Backrest Form Comparison System</h1>
+      <p class="subtitle">
+        An academic reference tool for structured visual and morphological comparison of four generic chair backrest forms
+        across shape, illustrative dimensions, material, pattern, and visual characteristics.
+      </p>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="Section navigation">
+    <div class="container nav-inner">
+      <ul class="nav-list">
+        <li><a href="#catalog-section" class="nav-link">1. Backrest Forms</a></li>
+        <li><a href="#side-by-side-section" class="nav-link">2. Side-by-Side</a></li>
+        <li><a href="#table-section" class="nav-link">3. Comparison Table</a></li>
+        <li><a href="#analysis-section" class="nav-link">4. Similarities &amp; Differences</a></li>
+        <li><a href="#summary-section" class="nav-link">5. Summary</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container main-content">
+    <aside class="academic-notice" aria-label="Academic and illustrative specifications notice">
+      <strong>Academic &amp; Illustrative Notice:</strong>
+      All backrest drawings and dimensions displayed in this system are <em>generic, illustrative academic samples</em>
+      intended solely for form-comparison study—not actual measured specifications of commercial products.
+      No patent ownership, industrial design registration, or legal protection is claimed or implied.
+    </aside>
+
+    <!-- Section 1: Catalog & Selection -->
+    <section id="catalog-section" class="section-block" aria-labelledby="catalog-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="catalog-heading">1. Select Any Two Chair Backrest Forms</h2>
+          <p class="section-desc">
+            Choose two distinct backrest designs using the cards below or the selection controls to generate a full side-by-side comparison.
+          </p>
+        </div>
+      </div>
+
+      <!-- Selection Control Bar -->
+      <div class="selection-toolbar" role="region" aria-label="Design selection controls">
+        <div class="slot-controls">
+          <div class="slot-group">
+            <label for="select-design-a">Design A</label>
+            <select id="select-design-a" name="designA" aria-label="Select Design A">
+              <option value="">-- Choose Design A --</option>
+            </select>
+          </div>
+
+          <button type="button" id="swap-btn" class="btn btn-secondary" title="Swap Design A and Design B" disabled>
+            Swap A &#8596; B
+          </button>
+
+          <div class="slot-group">
+            <label for="select-design-b">Design B</label>
+            <select id="select-design-b" name="designB" aria-label="Select Design B">
+              <option value="">-- Choose Design B --</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" id="compare-btn" class="btn btn-primary" disabled>
+            View Comparison
+          </button>
+          <button type="button" id="reset-btn" class="btn btn-outline">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <p id="selection-status" class="selection-status" role="status" aria-live="polite">
+        Select 2 designs to compare (0 of 2 selected).
+      </p>
+
+      <!-- 4 Backrest Cards Grid -->
+      <div id="backrest-grid" class="backrest-grid" role="list">
+        <!-- Populated dynamically by script.js -->
+      </div>
+    </section>
+
+    <!-- Empty State Banner (shown when fewer than 2 designs are selected) -->
+    <section id="empty-comparison-state" class="empty-state" aria-live="polite">
+      <h2>Comparison Workspace Ready</h2>
+      <p>
+        Select any <strong>two different</strong> chair backrest forms above to view their side-by-side diagrams,
+        structured attribute comparison table, similarities and differences, and academic comparison summary.
+      </p>
+    </section>
+
+    <!-- Comparison Workspace (shown when 2 distinct designs are selected) -->
+    <div id="comparison-workspace" class="comparison-workspace" hidden>
+      <!-- Section 2: Side-by-Side Visual Comparison -->
+      <section id="side-by-side-section" class="section-block" aria-labelledby="side-by-side-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="side-by-side-heading">2. Side-by-Side Visual Comparison</h2>
+            <p class="section-desc">
+              Illustrative front elevations and side-profile contour curves of the two selected backrest forms.
+            </p>
+          </div>
+        </div>
+
+        <div id="side-by-side-grid" class="side-by-side-grid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </section>
+
+      <!-- Section 3: Comparison Table -->
+      <section id="table-section" class="section-block" aria-labelledby="table-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="table-heading">3. Structured Comparison Table</h2>
+            <p class="section-desc">
+              Attribute-by-attribute breakdown covering shape, illustrative sample dimensions, material, pattern, and visual characteristics.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th scope="col">Comparison Criterion</th>
+                <th scope="col" id="th-design-a">Design A</th>
+                <th scope="col" id="th-design-b">Design B</th>
+                <th scope="col">Form Alignment</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-table-body">
+              <!-- Populated dynamically by script.js -->
+            </tbody>
+          </table>
+        </div>
+        <p class="table-footnote">
+          * Note: Dimensional figures represent illustrative academic sample ranges for form comparison only and are not measured specifications of any commercial chair.
+        </p>
+      </section>
+
+      <!-- Section 4: Similarities & Differences -->
+      <section id="analysis-section" class="section-block" aria-labelledby="analysis-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="analysis-heading">4. Similarities &amp; Differences</h2>
+            <p class="section-desc">
+              Key shared characteristics and structural or visual distinctions between the selected pair.
+            </p>
+          </div>
+        </div>
+
+        <div class="analysis-grid">
+          <article class="analysis-card similarities-card">
+            <h3>Observed Similarities</h3>
+            <ul id="similarities-list" class="analysis-list">
+              <!-- Populated dynamically by script.js -->
+            </ul>
+          </article>
+
+          <article class="analysis-card differences-card">
+            <h3>Key Differences</h3>
+            <ul id="differences-list" class="analysis-list">
+              <!-- Populated dynamically by script.js -->
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 5: Comparison Summary -->
+      <section id="summary-section" class="section-block" aria-labelledby="summary-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="summary-heading">5. Comparison Summary</h2>
+            <p class="section-desc">
+              Synthesized morphological overview for academic documentation.
+            </p>
+          </div>
+          <button type="button" id="summary-reset-btn" class="btn btn-outline">
+            Reset Comparison
+          </button>
+        </div>
+
+        <div id="summary-content" class="summary-card">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Chair Backrest Form Comparison System</strong> — VTU BRMK557 (Research Methodology &amp; Intellectual Property Rights)
+      </p>
+      <p class="footer-note">
+        Illustrative academic prototype. All visual drawings and sample dimensions are generic conceptual references with no claimed patent or legal protection status.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

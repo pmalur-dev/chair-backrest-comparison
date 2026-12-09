@@ -752,10 +752,10 @@
       .map(
         (row) => `
         <tr>
-          <td>${row.criterion}</td>
-          <td>${row.valA}</td>
-          <td>${row.valB}</td>
-          <td><span class="alignment-pill ${row.alignment.cls}">${row.alignment.label}</span></td>
+          <td data-label="Criterion">${row.criterion}</td>
+          <td data-label="Design A: ${a.name}">${row.valA}</td>
+          <td data-label="Design B: ${b.name}">${row.valB}</td>
+          <td data-label="Form Alignment"><span class="alignment-pill ${row.alignment.cls}">${row.alignment.label}</span></td>
         </tr>
       `
       )
